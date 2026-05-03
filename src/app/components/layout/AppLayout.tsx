@@ -1,7 +1,7 @@
 import React from "react";
 import { Outlet, Link, Navigate, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../../context/AuthContext";
-import { Wallet, LayoutDashboard, LogOut, Menu, X, Coins } from "lucide-react";
+import { Wallet, LayoutDashboard, LogOut, Menu, X, Coins, Tags } from "lucide-react";
 import { toast } from "sonner";
 
 export function AppLayout() {
@@ -23,6 +23,7 @@ export function AppLayout() {
   const navItems = [
     { name: "Dashboard", path: "/", icon: LayoutDashboard },
     { name: "Cuentas", path: "/accounts", icon: Wallet },
+    {name: "Categorías",path: "/categories",icon: Tags,},
   ];
 
   return (
@@ -59,7 +60,7 @@ export function AppLayout() {
             >
               <item.icon className="w-5 h-5 mr-3" />
               {item.name}
-            </Link>
+            </Link>            
           ))}
           
           <button
